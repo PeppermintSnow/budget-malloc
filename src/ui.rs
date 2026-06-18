@@ -1,18 +1,19 @@
 use ratatui::{Frame, layout::{Constraint, Layout}};
 
-use crate::{app::{App, Screen}, screens, widgets::header::render_header};
+use crate::{app::{App, Screen}, screens, widgets::{footer::render_footer, header::render_header}};
 
 pub fn render(app: &App, frame: &mut Frame) {
-    let chunks = Layout::vertical([
+    let [header, content, footer] = Layout::vertical([
             Constraint::Length(3),
             Constraint::Min(1),
             Constraint::Length(3),
-        ]).split(frame.area());
+        ]).areas(frame.area());
 
-    render_header(app, frame, chunks[0]);
+    render_header(app, frame, header);
+    render_footer(app, frame, footer);
 
     match app.current_screen {
-        Screen::Dashboard => screens::dashboard::render(app, frame, chunks[1], chunks[2]),
+        Screen::Dashboard => screens::dashboard::render(app, frame, content),
         Screen::Buffers => {}
         Screen::Categories => {}
         Screen::Transactions => {}
