@@ -1,0 +1,29 @@
+use ratatui::{Frame, layout::{Constraint, Layout, Rect}, style::Stylize, text::Line, widgets::{Block, Borders}};
+
+use crate::app::{App, Screen};
+
+pub fn render_header(app: &App, frame: &mut Frame, area: Rect) {
+    let nav_items = [
+        (Screen::Dashboard, "[1] Dashboard"),
+        (Screen::Transactions, "[2] Transactions"),
+        (Screen::Categories, "[3] Categories"),
+        (Screen::Buffers, "[4] Buffers"),
+        (Screen::PaymentSources, "[5] Wallets")
+    ];
+
+    let header_block = Block::default()
+        .borders(Borders::ALL)
+        .title(Line::from("budget_malloc").centered());
+    frame.render_widget(&header_block, area);
+
+    let header_inner = header_block.inner(area);
+    let header_chunks = Layout::horizontal(
+        vec![Constraint::Fill(1); nav_items.len()]
+    ).split(header_inner);
+
+    for (chunk, item) in header_chunks.iter().zip(nav_items.iter()) {
+        let active = app.current_screen == item.0;
+        let text = Line::from(item.1).centered();
+        frame.render_widget(if active { text.bold() } else { text }, *chunk);
+    }
+}

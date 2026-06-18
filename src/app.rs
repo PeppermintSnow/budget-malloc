@@ -24,4 +24,8 @@ impl App {
     pub fn quit(&mut self) {
         self.should_quit = true;
     }
+
+    pub fn navigate(&mut self, screen: Screen) {
+        self.current_screen = screen;
+    }
 }
