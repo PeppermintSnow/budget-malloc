@@ -1,3 +1,5 @@
+use rusqlite::{Connection};
+
 #[derive(Debug, Default, PartialEq)]
 pub enum Screen {
     #[default]
@@ -8,15 +10,20 @@ pub enum Screen {
     PaymentSources
 }
 
-#[derive(Debug, Default)]
+#[derive(Debug)]
 pub struct App {
     pub should_quit: bool,
-    pub current_screen: Screen
+    pub current_screen: Screen,
+    pub connection: Connection
 }
 
 impl App {
-    pub fn new() -> Self {
-        Self::default()
+    pub fn new(connection: Connection) -> Self {
+        Self {
+            should_quit: false,
+            current_screen: Screen::Dashboard,
+            connection
+        }
     }
 
     pub fn tick(&self) {}
