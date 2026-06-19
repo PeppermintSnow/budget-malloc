@@ -11,12 +11,14 @@ pub mod update;
 pub mod screens;
 pub mod widgets;
 pub mod db;
+pub mod models;
+pub mod repositories;
 
 fn main() -> Result<()> {
     color_eyre::install()?;
 
     let connection = connect()?;
-    let mut app = App::new(connection);
+    let mut app = App::new(connection)?;
 
     let backend = CrosstermBackend::new(std::io::stderr());
     let terminal = Terminal::new(backend)?;
@@ -29,7 +31,7 @@ fn main() -> Result<()> {
 
         match tui.events.next()? {
             Event::Tick => {}
-            Event::Key(key_event) => update(&mut app, key_event),
+            Event::Key(key_event) => update(&mut app, key_event)?,
             Event::Mouse(_) => {}
             Event::Resize(_, _) => {}
         }
