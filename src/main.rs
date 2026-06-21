@@ -2,7 +2,7 @@ use color_eyre::eyre::Result;
 use ratatui::{Terminal, backend::CrosstermBackend};
 
 use crate::core::{
-    app::App, 
+    app::{App, Screen}, 
     db::connection::connect, 
     event::{
         Event,
@@ -26,6 +26,9 @@ fn main() -> Result<()> {
     let events = EventHandler::new(250);
     let mut tui = Tui::new(terminal, events);
     tui.enter()?;
+
+    // init dashboard state
+    app.navigate(Screen::Dashboard)?;
 
     while !app.should_quit {
         tui.draw(&mut app)?;
