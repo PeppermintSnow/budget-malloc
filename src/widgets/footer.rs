@@ -1,17 +1,27 @@
 use ratatui::{Frame, layout::{Constraint, Layout, Rect}, text::Line, widgets::{Block, Borders}};
 
-use crate::app::App;
+use crate::app::{App, Screen};
 
-pub fn render_footer(_app: &App, frame: &mut Frame, area: Rect) {
+pub fn render_footer(app: &App, frame: &mut Frame, area: Rect) {
     let footer_block = Block::default()
         .borders(Borders::ALL)
         .title(Line::from("Navigation").centered());
     frame.render_widget(&footer_block, area);
 
-    let controls = [
+    let mut controls = vec![
         "[hjkl/←↑↓→] Navigate",
         "[q] Exit"
     ];
+
+    match app.current_screen {
+        Screen::Dashboard => {
+            controls.push("[n] New Transaction");
+        }
+        Screen::Categories => {
+            controls.push("[Space/Enter] Select")
+        }
+        _ => {}
+    }
 
     let footer_inner = footer_block.inner(area);
     let footer_chunks = Layout::horizontal(

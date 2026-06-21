@@ -126,3 +126,216 @@ CREATE TABLE transaction_detail_categories (
 
 CREATE INDEX idx_transaction_detail_categories_category ON transaction_detail_categories(category_id);
 -- END Transactions --
+
+-- Seeders
+-- Categories
+INSERT INTO categories (id, name)
+VALUES
+    (1, 'Food'),
+    (2, 'Transportation'),
+    (3, 'Utilities'),
+    (4, 'Entertainment');
+
+-- Vendors
+INSERT INTO vendors (id, name, description)
+VALUES
+    (1, 'Jollibee', 'Fast food chain'),
+    (2, 'Shell', 'Fuel station'),
+    (3, 'Meralco', 'Electric utility'),
+    (4, 'Steam', 'Digital game platform');
+
+-- Locations
+INSERT INTO locations (id, name, is_online, parent_id)
+VALUES
+    (1, 'Quezon City', 0, NULL),
+    (2, 'SM North EDSA', 0, 1),
+    (3, 'Online', 1, NULL);
+
+-- Payment Sources
+INSERT INTO payment_sources (id, name, total_amount)
+VALUES
+    (1, 'Cash Wallet', 500000),
+    (2, 'BPI Savings', 2500000);
+
+-- Items
+INSERT INTO items (
+    id,
+    name,
+    vendor_id,
+    price,
+    allow_multiple
+)
+VALUES
+    (1, 'Burger Steak', 1, 8500, 1),
+    (2, 'French Fries', 1, 5500, 1),
+    (3, 'Gasoline', 2, 6500, 1),
+    (4, 'Electric Bill', 3, 120000, 0),
+    (5, 'Balatro', 4, 59900, 0);
+
+-- Buffers
+INSERT INTO buffers (
+    id,
+    name,
+    starts_at,
+    expires_at
+)
+VALUES
+    (
+        1,
+        'July Food Budget',
+        unixepoch('2026-06-01'),
+        unixepoch('2026-06-31')
+    );
+
+-- Buffer Funds
+INSERT INTO buffer_funds (
+    buffer_id,
+    payment_source_id,
+    allocated_amount
+)
+VALUES
+    (1, 2, 300000);
+
+-- Buffer Categories
+INSERT INTO buffer_categories (
+    buffer_id,
+    category_id
+)
+VALUES
+    (1, 1);
+
+-- Transaction
+INSERT INTO transactions (
+    id,
+    payment_source_id,
+    name,
+    location_id,
+    transaction_at,
+    description
+)
+VALUES
+    (
+        1,
+        2,
+        'Lunch at Jollibee',
+        2,
+        unixepoch('2026-06-15 12:30:00'),
+        'Lunch with coworkers'
+    );
+
+-- Transaction Details
+INSERT INTO transaction_details (
+    id,
+    transaction_id,
+    item_id,
+    unit_price,
+    quantity
+)
+VALUES
+    (
+        1,
+        1,
+        1,
+        8500,
+        2
+    ),
+    (
+        2,
+        1,
+        2,
+        5500,
+        1
+    );
+
+-- Detail Categories
+INSERT INTO transaction_detail_categories (
+    transaction_detail_id,
+    category_id
+)
+VALUES
+    (1, 1),
+    (2, 1);
+
+-- Another Transaction
+INSERT INTO transactions (
+    id,
+    payment_source_id,
+    name,
+    location_id,
+    transaction_at,
+    description
+)
+VALUES
+    (
+        2,
+        1,
+        'Gas Refill',
+        1,
+        unixepoch('2026-06-16 09:00:00'),
+        'Weekly fuel'
+    );
+
+INSERT INTO transaction_details (
+    id,
+    transaction_id,
+    item_id,
+    unit_price,
+    quantity
+)
+VALUES
+    (
+        3,
+        2,
+        3,
+        6500,
+        10
+    );
+
+INSERT INTO transaction_detail_categories (
+    transaction_detail_id,
+    category_id
+)
+VALUES
+    (3, 2);
+
+-- Online Purchase
+INSERT INTO transactions (
+    id,
+    payment_source_id,
+    name,
+    location_id,
+    transaction_at,
+    description
+)
+VALUES
+    (
+        3,
+        2,
+        'Steam Purchase',
+        3,
+        unixepoch('2026-06-18 20:15:00'),
+        'Bought Balatro'
+    );
+
+INSERT INTO transaction_details (
+    id,
+    transaction_id,
+    item_id,
+    unit_price,
+    quantity
+)
+VALUES
+    (
+        4,
+        3,
+        5,
+        59900,
+        1
+    );
+
+INSERT INTO transaction_detail_categories (
+    transaction_detail_id,
+    category_id
+)
+VALUES
+    (4, 4);

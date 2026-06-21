@@ -2,7 +2,7 @@ use chrono::DateTime;
 use color_eyre::eyre::Result;
 use ratatui::{Frame, layout::{Constraint, Layout, Rect}, style::Style, text::Line, widgets::{Block, Borders, Padding, Paragraph, Row, Table}};
 
-use crate::{app::{App, DashboardState}, models::transaction::Transaction, repositories::transaction_repository};
+use crate::{app::{App, DashboardScreenState}, models::transaction::Transaction, repositories::transaction_repository};
 
 pub fn render(app: &App, frame: &mut Frame, area: Rect) {
     let [cards_area, table_area] = Layout::vertical([
@@ -10,12 +10,12 @@ pub fn render(app: &App, frame: &mut Frame, area: Rect) {
         Constraint::Fill(1)
     ]).areas(area);
 
-    render_summary_cards(&app.dashboard, frame, cards_area);
+    render_summary_cards(&app.dashboard_screen_state, frame, cards_area);
 
-    render_transactions_table(&app.dashboard.transactions, frame, table_area);
+    render_transactions_table(&app.dashboard_screen_state.transactions, frame, table_area);
 }
 
-fn render_summary_cards(data: &DashboardState, frame: &mut Frame, area: Rect) {
+fn render_summary_cards(data: &DashboardScreenState, frame: &mut Frame, area: Rect) {
     let cards = Layout::horizontal([
         Constraint::Fill(1),
         Constraint::Fill(1),
@@ -72,6 +72,6 @@ fn render_transactions_table(transactions: &Vec<Transaction>, frame: &mut Frame,
 }
 
 pub fn load(app: &mut App) -> Result<()> {
-    app.dashboard.transactions = transaction_repository::find_recent_with_totals(&app.conn)?;
+    app.dashboard_screen_state.transactions = transaction_repository::find_recent_with_totals(&app.conn)?;
     Ok(())
 }

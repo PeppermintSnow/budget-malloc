@@ -5,10 +5,11 @@ use crate::app::{App, Screen};
 pub fn render_header(app: &App, frame: &mut Frame, area: Rect) {
     let nav_items = [
         (Screen::Dashboard, "[1] Dashboard"),
-        (Screen::Transactions, "[2] Transactions"),
-        (Screen::Categories, "[3] Categories"),
-        (Screen::Buffers, "[4] Buffers"),
-        (Screen::PaymentSources, "[5] Wallets")
+        (Screen::Buffers, "[2] Buffers"),
+        (Screen::PaymentSources, "[3] Wallets"),
+        (Screen::Categories, "[4] Categories"),
+        (Screen::Items, "[5] Items"),
+        (Screen::Vendors, "[6] Vendors")
     ];
 
     let header_block = Block::default()
