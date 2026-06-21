@@ -2,7 +2,7 @@ use chrono::{Datelike, Local, TimeZone};
 use color_eyre::eyre::{Result};
 use rusqlite::{Connection, Row};
 
-use crate::models::transaction::Transaction;
+use crate::features::transactions::model::Transaction;
 
 fn map_transaction(row: &Row) -> rusqlite::Result<Transaction> {
     Ok(Transaction {

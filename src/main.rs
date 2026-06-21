@@ -1,18 +1,19 @@
 use color_eyre::eyre::Result;
 use ratatui::{Terminal, backend::CrosstermBackend};
 
-use crate::{app::App, db::connection::connect, event::{Event, EventHandler}, tui::Tui, update::update};
+use crate::core::{
+    app::App, 
+    db::connection::connect, 
+    event::{
+        Event,
+        EventHandler
+    },
+    tui::Tui,
+    update::update
+};
 
-pub mod app;
-pub mod event;
-pub mod ui;
-pub mod tui;
-pub mod update;
-pub mod screens;
-pub mod widgets;
-pub mod db;
-pub mod models;
-pub mod repositories;
+pub mod core;
+pub mod features;
 
 fn main() -> Result<()> {
     color_eyre::install()?;

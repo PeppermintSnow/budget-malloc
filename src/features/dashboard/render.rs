@@ -1,8 +1,19 @@
 use chrono::DateTime;
-use color_eyre::eyre::Result;
-use ratatui::{Frame, layout::{Constraint, Layout, Rect}, style::Style, text::Line, widgets::{Block, Borders, Padding, Paragraph, Row, Table}};
+use ratatui::{
+    Frame,
+    layout::{Constraint, Layout, Rect},
+    style::Style,
+    text::Line,
+    widgets::{Block, Borders, Padding, Paragraph, Row, Table}
+};
 
-use crate::{app::{App, DashboardScreenState}, models::transaction::Transaction, repositories::transaction_repository};
+use crate::{
+    core::app::App,
+    features::{
+        dashboard::state::ScreenState,
+        transactions::model::Transaction
+    }
+};
 
 pub fn render(app: &App, frame: &mut Frame, area: Rect) {
     let [cards_area, table_area] = Layout::vertical([
@@ -10,12 +21,12 @@ pub fn render(app: &App, frame: &mut Frame, area: Rect) {
         Constraint::Fill(1)
     ]).areas(area);
 
-    render_summary_cards(&app.dashboard_screen_state, frame, cards_area);
+    render_summary_cards(&app.dashboard_state, frame, cards_area);
 
-    render_transactions_table(&app.dashboard_screen_state.transactions, frame, table_area);
+    render_table(&app.dashboard_state.transactions, frame, table_area);
 }
 
-fn render_summary_cards(data: &DashboardScreenState, frame: &mut Frame, area: Rect) {
+fn render_summary_cards(data: &ScreenState, frame: &mut Frame, area: Rect) {
     let cards = Layout::horizontal([
         Constraint::Fill(1),
         Constraint::Fill(1),
@@ -38,7 +49,11 @@ fn render_summary_cards(data: &DashboardScreenState, frame: &mut Frame, area: Re
     }
 }
 
-fn render_transactions_table(transactions: &Vec<Transaction>, frame: &mut Frame, area: Rect) {
+fn render_table(
+    transactions: &Vec<Transaction>,
+    frame: &mut Frame,
+    area: Rect
+) {
     let header = Row::new(["Date", "Time", "Name", "Price"]).bottom_margin(1)
         .style(Style::new().bold());
 
@@ -69,9 +84,4 @@ fn render_transactions_table(transactions: &Vec<Transaction>, frame: &mut Frame,
         );
     
     frame.render_widget(table, area);
-}
-
-pub fn load(app: &mut App) -> Result<()> {
-    app.dashboard_screen_state.transactions = transaction_repository::find_recent_with_totals(&app.conn)?;
-    Ok(())
 }

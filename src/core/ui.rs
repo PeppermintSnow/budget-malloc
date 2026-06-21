@@ -1,6 +1,18 @@
 use ratatui::{Frame, layout::{Constraint, Layout}};
 
-use crate::{app::{App, Screen}, screens, widgets::{footer::render_footer, header::render_header}};
+use crate::{
+    core::{
+        app::{App, Screen},
+        widgets::{
+            footer::render_footer,
+            header::render_header
+        }
+    },
+    features::{
+        dashboard::render::render as dashboard_render,
+        categories::render::render as categories_render
+    }
+};
 
 pub fn render(app: &mut App, frame: &mut Frame) {
     let [header, content, footer] = Layout::vertical([
@@ -13,9 +25,9 @@ pub fn render(app: &mut App, frame: &mut Frame) {
     render_footer(app, frame, footer);
 
     match app.current_screen {
-        Screen::Dashboard => screens::dashboard::render(app, frame, content),
+        Screen::Dashboard => dashboard_render(app, frame, content),
         Screen::Buffers => {}
-        Screen::Categories => screens::categories::render(app, frame, content),
+        Screen::Categories => categories_render(app, frame, content),
         Screen::PaymentSources => {}
         Screen::Items => {}
         Screen::Vendors => {}

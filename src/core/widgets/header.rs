@@ -1,6 +1,12 @@
-use ratatui::{Frame, layout::{Constraint, Layout, Rect}, style::Stylize, text::Line, widgets::{Block, Borders}};
+use ratatui::{
+    Frame, 
+    layout::{Constraint, Layout, Rect},
+    style::Stylize,
+    text::Line,
+    widgets::{Block, Borders}
+};
 
-use crate::app::{App, Screen};
+use crate::core::app::{App, Screen};
 
 pub fn render_header(app: &App, frame: &mut Frame, area: Rect) {
     let nav_items = [

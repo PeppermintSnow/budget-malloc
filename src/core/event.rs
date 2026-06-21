@@ -1,7 +1,10 @@
 use std::{sync::mpsc, thread, time::{Duration, Instant}};
 
 use color_eyre::Result;
-use crossterm::event::{self, Event as CrosstermEvent, KeyEvent, MouseEvent};
+use crossterm::event::{
+    self,
+    Event as CrosstermEvent, KeyEvent, MouseEvent
+};
 
 #[derive(Clone, Copy, Debug)]
 pub enum Event {

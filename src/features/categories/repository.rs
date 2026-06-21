@@ -1,7 +1,7 @@
 use color_eyre::eyre::{Result};
 use rusqlite::{Connection, Row};
 
-use crate::models::category::Category;
+use crate::features::categories::model::Category;
 
 fn map_category(row: &Row) -> rusqlite::Result<Category> {
     Ok(Category {

@@ -1,6 +1,11 @@
-use ratatui::{Frame, layout::{Constraint, Layout, Rect}, text::Line, widgets::{Block, Borders}};
+use ratatui::{
+    Frame,
+    layout::{Constraint, Layout, Rect},
+    text::Line,
+    widgets::{Block, Borders}
+};
 
-use crate::app::{App, Screen};
+use crate::core::app::{App, Screen};
 
 pub fn render_footer(app: &App, frame: &mut Frame, area: Rect) {
     let footer_block = Block::default()
