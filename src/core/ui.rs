@@ -3,7 +3,7 @@ use ratatui::{Frame, layout::{Constraint, Layout}};
 use crate::{
     core::{
         app::{App, Screen},
-        widgets::{
+        chrome::{
             footer::render_footer,
             header::render_header
         }

@@ -1,7 +1,9 @@
 pub mod app;
+pub mod chrome;
 pub mod db;
 pub mod event;
+pub mod layouts;
 pub mod tui;
-pub mod update;
 pub mod ui;
+pub mod update;
 pub mod widgets;
